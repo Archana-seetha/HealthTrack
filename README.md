@@ -268,7 +268,13 @@ The project API tests cover registration, symptom creation, input validation, sy
 
 ## 10. AI Usage Disclosure
 
-AI assistance was used during development for understanding implementation concepts, debugging errors, improving code, and preparing tests and documentation. The application was implemented, executed, and tested by the developer.
+## 10. AI Usage Disclosure
+
+ChatGPT was used during development to understand implementation concepts, get guidance on Flask APIs, debug errors, improve code structure, and prepare test cases and documentation.
+
+I reviewed and modified the suggested implementations, ran the application, tested the API endpoints, verified patient data isolation, and checked frontend error handling.
+
+The final implementation and testing decisions were reviewed by me.
 
 ## 11. Future Enhancements
 
