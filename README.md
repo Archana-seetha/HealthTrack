@@ -212,7 +212,7 @@ HealthTrack provides the following REST API endpoints to manage patient symptom 
 ### Step 1: Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/Archana-seetha/HealthTrack.git
 cd "Health Tracker"
 ```
 
