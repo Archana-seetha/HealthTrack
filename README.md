@@ -268,8 +268,6 @@ The project API tests cover registration, symptom creation, input validation, sy
 
 ## 10. AI Usage Disclosure
 
-## 10. AI Usage Disclosure
-
 ChatGPT was used during development to understand implementation concepts, get guidance on Flask APIs, debug errors, improve code structure, and prepare test cases and documentation.
 
 I reviewed and modified the suggested implementations, ran the application, tested the API endpoints, verified patient data isolation, and checked frontend error handling.
