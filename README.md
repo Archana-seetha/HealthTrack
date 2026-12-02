@@ -114,7 +114,7 @@ The frontend communicates with the backend through HTTP requests and responses. 
 ## 5. Project Structure
 
 ```text
-Health Tracker/
+HealthTrack/
 │
 ├── app.py
 ├── database.py
@@ -213,7 +213,7 @@ HealthTrack provides the following REST API endpoints to manage patient symptom 
 
 ```bash
 git clone https://github.com/Archana-seetha/HealthTrack.git
-cd "Health Tracker"
+cd "HealthTrack"
 ```
 
 ### Step 2: Create a virtual environment
