@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f7fb">
+
+    <title>HealthTrack | Patient Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>✚ HealthTrack</h2>
+
+        <nav aria-label="Main navigation">
+            <a href="#dashboard" class="active">▦ Dashboard</a>
+            <a href="#add-symptom">＋ Log Symptoms</a>
+            <a href="#history">◷ Symptom History</a>
+            <a href="#trends">⌁ Analytics</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Patient Monitoring System
+            <small>Health tracking made simple</small>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="dashboard">
+
+        <!-- Header -->
+        <header class="topbar">
+            <div>
+                <h1>Patient Dashboard</h1>
+                <p>Monitor your symptoms and track your health.</p>
+            </div>
+
+           
+<div class="patient-info">
+    <div>
+        <h3>{{ patient.name }}</h3>
+        <p>Patient ID: {{ patient.id }}</p>
+    </div>
+
+    <a href="/logout" class="logout-button">Logout</a>
+</div>
+
+        </header>
+
+        <!-- Dashboard Overview -->
+        <section class="stats" aria-label="Symptom summary">
+
+            <div class="stat-card">
+                <p>Total Symptom Logs</p>
+                <h2 id="totalLogs">0</h2>
+                <span>Recorded entries</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Average Severity</p>
+                <h2 id="averageSeverity">0.0</h2>
+                <span>Out of 10</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Latest Severity</p>
+                <h2 id="latestSeverity">--</h2>
+                <span>Most recent entry</span>
+            </div>
+
+        </section>
+
+        <!-- Add Symptom -->
+        <section class="panel" id="add-symptom">
+
+            <h2>Log a New Symptom</h2>
+            <p class="subtitle">
+                Record how you are feeling today.
+            </p>
+
+            <form id="symptomForm">
+
+                <label for="description">Symptom Description</label>
+
+                <input
+                    type="text"
+                    id="description"
+                    placeholder="Example: Headache, fever, fatigue..."
+                    maxlength="250"
+                    required
+                    autocomplete="off"
+                >
+
+                <label for="severity">Severity Level (1-10)</label>
+
+                <div class="severity-row">
+                    <input
+                        type="range"
+                        id="severity"
+                        min="1"
+                        max="10"
+                        value="5"
+                    >
+                    <span id="severityValue">5 / 10</span>
+                </div>
+
+                <button type="submit" id="submitButton">
+                    + Submit Symptom
+                </button>
+
+                <p id="message" role="status" aria-live="polite"></p>
+
+            </form>
+
+        </section>
+
+        <!-- Chart -->
+        <section class="panel" id="trends">
+
+            <h2>Symptom Severity Trends</h2>
+            <p class="subtitle">
+                Daily average severity over the last 30 days.
+            </p>
+
+            <div class="chart-container">
+                <canvas
+                    id="severityChart"
+                    role="img"
+                    aria-label="Line chart showing daily average symptom severity over the last 30 days">
+                </canvas>
+            </div>
+            <p id="trendMessage" role="status" aria-live="polite"></p>
+
+        </section>
+
+        <!-- History -->
+        <section class="panel" id="history">
+
+            <h2>Recent Symptom History</h2>
+            <p class="subtitle">
+                Your recorded symptom entries.
+            </p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Symptom</th>
+                            <th>Severity</th>
+                            <th>Date & Time</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="symptomTable">
+                        <tr>
+                            <td colspan="3" class="empty">
+                                Loading symptom records...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <footer>
+            HealthTrack © 2026 | Patient Symptom Monitoring
+            
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
