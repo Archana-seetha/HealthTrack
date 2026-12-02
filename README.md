@@ -156,8 +156,6 @@ Each patient's symptom records are associated with their patient ID.
 
 ## 7. API Endpoints
 
-## 7. API Endpoints
-
 HealthTrack provides the following REST API endpoints to manage patient symptom records.
 
 ### 1. Add Symptom
